@@ -21,6 +21,17 @@ jobs:
 
       - run: npm version from-git --no-git-tag-version
 
+      - name: Set task version
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "PublishSchemathesisReport/task.json";
+            const [Major, Minor, Patch] = require("./package.json").version.split(".").map(Number);
+            const task = JSON.parse(fs.readFileSync(file, "utf8"));
+            task.version = { Major, Minor, Patch };
+            fs.writeFileSync(file, JSON.stringify(task, null, 4) + "\n");
+          '
+
       - name: Build extension
         run: |
           VERSION=$(node -p "require('./package.json').version")

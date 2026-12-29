@@ -6,7 +6,7 @@
     "name": "Schemathesis Report Publisher",
     "description": "A custom task for use inside a ADO Pipeline that consumes Schemathesis HTML reports and displays them as custom tabs on a Pipeline summary page.",
     "public": false,
-    "categories": ["Azure Repos"],
+    "categories": ["Azure Pipelines"],
     "targets": [
         {
             "id": "Microsoft.VisualStudio.Services"
@@ -14,21 +14,19 @@
     ],
     "contributions": [
         {
-            "id": "my-hub",
-            "type": "ms.vss-web.hub",
+            "id": "publish-schemathesis-report",
+            "type": "ms.vss-distributed-task.task",
             "targets": [
-                "ms.vss-code-web.code-hub-group"
+                "ms.vss-distributed-task.tasks"
             ],
             "properties": {
-                "name": "My Hub",
-                "uri": "my-hub.html"
+                "name": "PublishSchemathesisReport"
             }
         }
     ],
     "files": [
         {
-            "path": "my-hub.html",
-            "addressable": true
+            "path": "PublishSchemathesisReport"
         },
         {
             "path": "node_modules/azure-devops-extension-sdk",
