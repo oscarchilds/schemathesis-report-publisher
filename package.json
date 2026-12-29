@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "tfx extension create",
-    "publish": "tfx extension publish --vsix ./*.vsix --auth-type pat"
+    "publish": "tfx extension publish --vsix ./*.vsix --auth-type pat --no-wait-validation"
   },
   "repository": {
     "type": "git",
