@@ -3,7 +3,7 @@
     "id": "schemathesis-report-publisher",
     "publisher": "OscarChilds",
     "version": "0.0.1",
-    "name": "Schemathesis Report Publlisher",
+    "name": "Schemathesis Report Publisher",
     "description": "A custom task for use inside a ADO Pipeline that consumes Schemathesis HTML reports and displays them as custom tabs on a Pipeline summary page.",
     "public": false,
     "categories": ["Azure Repos"],
