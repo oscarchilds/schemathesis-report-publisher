@@ -1,0 +1,32 @@
+{
+    "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+    "id": "3f9a6c1e-8b27-4d45-9e1a-5c7d02b4a916",
+    "name": "PublishSchemathesisReport",
+    "friendlyName": "Publish Schemathesis Report",
+    "description": "Consumes Schemathesis HTML reports and displays them as custom tabs on a Pipeline summary page.",
+    "helpMarkDown": "",
+    "category": "Utility",
+    "author": "OscarChilds",
+    "version": {
+        "Major": 0,
+        "Minor": 0,
+        "Patch": 1
+    },
+    "minimumAgentVersion": "4.265.1",
+    "instanceNameFormat": "Echo $(samplestring)",
+    "inputs": [
+        {
+            "name": "samplestring",
+            "type": "string",
+            "label": "Sample String",
+            "defaultValue": "",
+            "required": true,
+            "helpMarkDown": "A sample string"
+        }
+    ],
+    "execution": {
+        "Node24": {
+            "target": "index.js"
+        }
+    }
+}
